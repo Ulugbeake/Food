@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shox Burger — Online Menu & Dostavka</title>
+    <meta
+      name="description"
+      content="Shox Burger — tez, mazali va arzon burgerlar, lavash, shaurma, hot-dog, fri va ichimliklar. Online buyurtma va dostavka xizmati."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header-inner">
+        <div class="logo">
+          <span class="logo-mark">🍔</span>
+          <span class="logo-text">Shox Burger</span>
+        </div>
+        <nav class="nav">
+          <button class="nav-link" data-page="home">Home</button>
+          <button class="nav-link" data-page="menu">Menu</button>
+          <button class="nav-link" data-page="checkout">Buyurtma</button>
+          <button class="nav-link" data-page="delivery">Dostavka</button>
+          <button class="nav-link" data-page="about">Biz haqimizda</button>
+        </nav>
+        <div class="header-actions">
+          <button id="cart-toggle" class="cart-btn">
+            Savatcha
+            <span id="cart-count" class="cart-count">0</span>
+          </button>
+        </div>
+        <button id="mobile-menu-toggle" class="mobile-menu-toggle">
+          ☰
+        </button>
+      </div>
+      <nav class="mobile-nav" id="mobile-nav">
+        <button class="nav-link" data-page="home">Home</button>
+        <button class="nav-link" data-page="menu">Menu</button>
+        <button class="nav-link" data-page="checkout">Buyurtma</button>
+        <button class="nav-link" data-page="delivery">Dostavka</button>
+        <button class="nav-link" data-page="about">Biz haqimizda</button>
+      </nav>
+    </header>
+
+    <main class="main">
+      <!-- HOME -->
+      <section id="page-home" class="page page-active">
+        <div class="hero">
+          <div class="container hero-inner">
+            <div class="hero-text">
+              <p class="hero-kicker">Fast-Food · Tez yetkazib berish</p>
+              <h1 class="hero-title">
+                Shox Burger — <span>Tez</span>, <span>Mazali</span> va
+                <span>Arzon!</span>
+              </h1>
+              <p class="hero-subtitle">
+                Sifatli mol va tovuq go‘shti, yangi sabzavotlar, qizil soslar
+                va oltin rangli fri — bularning bari Shox Burgerda.
+              </p>
+              <div class="hero-actions">
+                <button class="btn btn-primary" data-page="menu">
+                  Hoziroq buyurtma berish
+                </button>
+                <button class="btn btn-outline" data-page="delivery">
+                  Dostavka haqida
+                </button>
+              </div>
+              <div class="hero-info">
+                <div>
+                  <span class="hero-label">Ish vaqti</span>
+                  <span class="hero-value">10:00 — 03:00, har kuni</span>
+                </div>
+                <div>
+                  <span class="hero-label">Telefon</span>
+                  <a href="tel:+998908551575" class="hero-value">
+                    +998 (90) 855 15 75
+                  </a>
+                </div>
+                <div>
+                  <span class="hero-label">Lokatsiya</span>
+                  <span class="hero-value">Toshkent, Chilonzor, 12-mavze</span>
+                </div>
+              </div>
+            </div>
+            <div class="hero-visual">
+              <div class="hero-burger-main">
+                <span class="hero-badge">Yangi</span>
+                <div class="hero-burger-circle"></div>
+                <img
+                  src="https://images.pexels.com/photos/1639562/pexels-photo-1639562.jpeg?auto=compress&cs=tinysrgb&w=800"
+                  alt="Shox Burger"
+                />
+              </div>
+              <div class="hero-collage">
+                <img
+                  src="https://images.pexels.com/photos/4109138/pexels-photo-4109138.jpeg?auto=compress&cs=tinysrgb&w=800"
+                  alt="Lavash & Shaurma"
+                />
+                <img
+                  src="https://images.pexels.com/photos/4109130/pexels-photo-4109130.jpeg?auto=compress&cs=tinysrgb&w=800"
+                  alt="Hot-Dog"
+                />
+                <img
+                  src="https://images.pexels.com/photos/1583884/pexels-photo-1583884.jpeg?auto=compress&cs=tinysrgb&w=800"
+                  alt="Fri & Setlar"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MENU -->
+      <section id="page-menu" class="page">
+        <div class="container">
+          <div class="page-header">
+            <h2>Menu</h2>
+            <p>Sevimli taomlaringizni tanlang va bir necha bosishda buyurtma bering.</p>
+          </div>
+
+          <div class="menu-controls">
+            <div class="search-box">
+              <input
+                type="text"
+                id="search-input"
+                placeholder="Burger, lavash, ichimlik... qidirish"
+              />
+            </div>
+            <div class="filters">
+              <select id="category-filter">
+                <option value="all">Barcha kategoriyalar</option>
+              </select>
+              <select id="price-filter">
+                <option value="all">Narx bo‘yicha</option>
+                <option value="low">Arzon (≤ 25 000)</option>
+                <option value="mid">O‘rtacha (25 000 – 40 000)</option>
+                <option value="high">Qimmat (≥ 40 000)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="menu-grid" class="menu-grid"></div>
+        </div>
+      </section>
+
+      <!-- CHECKOUT -->
+      <section id="page-checkout" class="page">
+        <div class="container checkout-layout">
+          <div class="page-header">
+            <h2>Buyurtma berish</h2>
+            <p>Savatchangizni tekshiring va ma’lumotlarni kiriting.</p>
+          </div>
+
+          <div class="checkout-content">
+            <div class="checkout-cart">
+              <h3>Savatcha</h3>
+              <div id="checkout-cart-items" class="cart-items"></div>
+              <div class="cart-summary">
+                <div>
+                  <span>Jami:</span>
+                  <span id="checkout-total">0 so‘m</span>
+                </div>
+                <button class="btn-link" data-page="menu">
+                  Menu sahifasiga qaytish
+                </button>
+              </div>
+            </div>
+
+            <div class="checkout-form-wrapper">
+              <h3>Mijoz ma’lumotlari</h3>
+              <form id="order-form" class="checkout-form">
+                <div class="form-group">
+                  <label for="name">Ism</label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Ismingiz"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="phone">Telefon</label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="+998 XX XXX-XX-XX"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="address">Manzil</label>
+                  <textarea
+                    id="address"
+                    name="address"
+                    rows="3"
+                    placeholder="Tuman, ko‘cha, uy, mo‘ljal"
+                    required
+                  ></textarea>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Yetkazib berish usuli</label>
+                    <div class="radio-group">
+                      <label>
+                        <input
+                          type="radio"
+                          name="deliveryType"
+                          value="courier"
+                          checked
+                        />
+                        Kurier
+                      </label>
+                      <label>
+                        <input
+                          type="radio"
+                          name="deliveryType"
+                          value="pickup"
+                        />
+                        Olib ketish
+                      </label>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label>To‘lov turi</label>
+                    <select name="paymentType" id="paymentType" required>
+                      <option value="cash">Naqd</option>
+                      <option value="payme">Payme</option>
+                      <option value="click">Click</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="comment">Izoh (ixtiyoriy)</label>
+                  <textarea
+                    id="comment"
+                    name="comment"
+                    rows="2"
+                    placeholder="Masalan: Sousni alohida qiling"
+                  ></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label>Telegram bot orqali buyurtma</label>
+                  <p class="form-help">
+                    Quyidagi tugma orqali buyurtma ma’lumotlarini Telegram botga
+                    yuborish uchun integratsiya joyi (hozircha demo rejim).
+                  </p>
+                  <button
+                    type="button"
+                    id="telegram-order-btn"
+                    class="btn btn-outline full-width"
+                  >
+                    Telegram botga yuborish (demo)
+                  </button>
+                </div>
+
+                <button type="submit" class="btn btn-primary full-width">
+                  Buyurtmani tasdiqlash
+                </button>
+
+                <p id="order-status" class="order-status"></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DELIVERY -->
+      <section id="page-delivery" class="page">
+        <div class="container">
+          <div class="page-header">
+            <h2>Dostavka haqida</h2>
+            <p>
+              Shox Burger sizga shahar bo‘ylab tez va xavfsiz yetkazib berishni
+              ta’minlaydi.
+            </p>
+          </div>
+
+          <div class="delivery-grid">
+            <div class="delivery-card">
+              <h3>Yetkazib berish narxi</h3>
+              <ul class="delivery-list">
+                <li>Chilonzor, Shayxontohur: 15 000 so‘mdan</li>
+                <li>Yakkasaroy, Uchtepa: 18 000 so‘mdan</li>
+                <li>Yunusobod, Sergeli va boshqalar: 20 000 so‘mdan</li>
+              </ul>
+              <p class="delivery-note">
+                Katta buyurtmalar (200 000 so‘mdan yuqori) uchun bepul dostavka
+                aksiyalari bo‘lishi mumkin.
+              </p>
+            </div>
+
+            <div class="delivery-card">
+              <h3>Hududlar</h3>
+              <p>
+                Hozircha Toshkent shahrining aksariyat tumanlarida xizmat
+                ko‘rsatamiz. Operator buyurtma tasdiqlash jarayonida
+                lokatsiyani aniqlab beradi.
+              </p>
+              <ul class="delivery-list delivery-columns">
+                <li>Chilonzor</li>
+                <li>Shayxontohur</li>
+                <li>Yakkasaroy</li>
+                <li>Uchtepa</li>
+                <li>Yunusobod</li>
+                <li>Sergeli</li>
+                <li>Yashnobod</li>
+                <li>Olmazor</li>
+              </ul>
+            </div>
+
+            <div class="delivery-card">
+              <h3>O‘rtacha yetkazib berish vaqti</h3>
+              <ul class="delivery-list">
+                <li>Chilonzor va yaqin hududlar: 25–35 daqiqa</li>
+                <li>Markaz va boshqa tumanlar: 35–50 daqiqa</li>
+                <li>Yomg‘irli / tirbandlik vaqti: 45–60 daqiqa</li>
+              </ul>
+              <p class="delivery-note">
+                Har bir buyurtma uchun taxminiy yetkazib berish vaqti alohida
+                ko‘rsatiladi.
+              </p>
+            </div>
+          </div>
+
+          <div class="tracking">
+            <h3>Real-time order tracking (dizayn)</h3>
+            <p>
+              Quyidagi dizayn real vaqt rejimidagi buyurtma kuzatuv tizimi
+              uchun mo‘ljallangan. Keyinchalik backend yoki Telegram bot orqali
+              integratsiya qilinishi mumkin.
+            </p>
+            <div class="tracking-steps">
+              <div class="tracking-step tracking-step-active">
+                <span class="step-number">1</span>
+                <div>
+                  <h4>Buyurtma qabul qilindi</h4>
+                  <p>Operator buyurtmangizni tasdiqlamoqda.</p>
+                </div>
+              </div>
+              <div class="tracking-step tracking-step-active">
+                <span class="step-number">2</span>
+                <div>
+                  <h4>Tayyorlanmoqda</h4>
+                  <p>Burgerlar va lavashlar qizg‘in tayyorlanmoqda.</p>
+                </div>
+              </div>
+              <div class="tracking-step">
+                <span class="step-number">3</span>
+                <div>
+                  <h4>Yo‘lda</h4>
+                  <p>Kurier manzilingiz sari yo‘lga chiqdi.</p>
+                </div>
+              </div>
+              <div class="tracking-step">
+                <span class="step-number">4</span>
+                <div>
+                  <h4>Yetkazib berildi</h4>
+                  <p>Yoqimli ishtaha!</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT + CONTACT -->
+      <section id="page-about" class="page">
+        <div class="container about-layout">
+          <div>
+            <div class="page-header">
+              <h2>Biz haqimizda</h2>
+              <p>Shox Burger — sizning mahalliy mini fast-food uyingiz.</p>
+            </div>
+            <div class="about-text">
+              <p>
+                Shox Burger 2020-yilda Toshkent shahrida kichik burgerxona
+                sifatida ish boshlagan. Maqsadimiz — mijozlarga tez, mazali va
+                hamyonbop fast-food taomlarini taqdim etish.
+              </p>
+              <p>
+                Biz faqat yangi va sifatli mahsulotlardan foydalanamiz:
+                sertifikatlangan mol va tovuq go‘shti, yangi sabzavotlar,
+                tabiiy souslar va mazali nonlar. Har bir burger alohida
+                e’tibor bilan tayyorlanadi.
+              </p>
+              <p>
+                Bugungi kunda Shox Burger mini tarmog‘i bir nechta filiallar
+                bilan mijozlarga xizmat ko‘rsatmoqda va online dostavka
+                xizmati orqali yanada qulaylik yaratmoqda.
+              </p>
+            </div>
+
+            <div class="contacts">
+              <h3>Kontaktlar</h3>
+              <ul class="contact-list">
+                <li>
+                  <span>Telefon:</span>
+                  <a href="tel:+998991234567">+998 (90) 855 15 75</a>
+                </li>
+                <li>
+                  <span>Telegram:</span>
+                  <a href="https://t.me/shoxburger" target="_blank"
+                    >@shoxburger</a
+                  >
+                </li>
+                <li>
+                  <span>Instagram:</span>
+                  <a
+                    href="https://instagram.com/shoxburger"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >@shoxburger</a
+                  >
+                </li>
+                <li>
+                  <span>Lokatsiya:</span>
+                  Toshkent, Chilonzor tumani, 12-mavze
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="map-wrapper">
+            <h3>Google xarita</h3>
+            <p class="map-note">
+              Quyidagi iframe orqali haqiqiy Google Map embed joylashtirish
+              mumkin. Hozircha demo koordinatalar qo‘yilgan.
+            </p>
+            <div class="map-frame">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5996.864353505306!2d69.2044507!3d41.2855148!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38ae8b38cc9d4361%3A0x9a7f3b1c4f40894!2sChilonzor!5e0!3m2!1suz!2suz!4v1700000000000!5m2!1suz!2suz"
+                width="100%"
+                height="100%"
+                style="border: 0"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- CART SIDEBAR -->
+    <aside id="cart-sidebar" class="cart-sidebar">
+      <div class="cart-sidebar-inner">
+        <div class="cart-sidebar-header">
+          <h3>Savatcha</h3>
+          <button id="cart-close" class="cart-close">✕</button>
+        </div>
+        <div id="cart-items" class="cart-items"></div>
+        <div class="cart-sidebar-footer">
+          <div class="cart-total-row">
+            <span>Jami:</span>
+            <span id="cart-total">0 so‘m</span>
+          </div>
+          <button class="btn btn-primary full-width" data-page="checkout">
+            Buyurtma berish
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p>© 2025 Shox Burger. Barcha huquqlar himoyalangan.</p>
+        <p class="footer-secondary">
+          Tez, mazali va arzon fast-food — burger, lavash, shaurma, hot-dog,
+          fri va ichimliklar.
+        </p>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+
+
